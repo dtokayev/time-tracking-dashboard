@@ -1,0 +1,80 @@
+:root {
+  --purple-600: hsl(246, 80%, 60%);
+  --orange-300: hsl(15, 100%, 70%);
+  --blue-300: hsl(195, 74%, 62%);
+  --pink-400: hsl(348, 100%, 68%);
+  --green-400: hsl(145, 58%, 55%);
+  --purple-700: hsl(264, 64%, 52%);
+  --yellow-300: hsl(43, 84%, 65%);
+  --navy-950: hsl(226, 43%, 10%);
+  --navy-900: hsl(235, 46%, 20%);
+  --purple-500: hsl(235, 45%, 61%);
+  --navy-200: hsl(236, 100%, 87%);
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  background-color: var(--navy-950);
+  color: white;
+}
+
+.grid-container {
+  padding: 4em 1.5em;
+  display: grid;
+  gap: 1.5em;
+}
+
+.card {
+  border-radius: 18px;
+}
+
+.profile {
+  background-color: var(--navy-900);
+}
+
+.name-container {
+  background-color: var(--purple-600);
+  border-radius: 18px;
+  padding: 1em;
+}
+
+.illustration {
+  height: 20px;
+}
+
+.activity:nth-child(2) {
+  background-color: var(--orange-300);
+}
+
+.activity:nth-child(3) {
+  background-color: var(--blue-300);
+}
+
+.activity:nth-child(4) {
+  background-color: var(--pink-400);
+}
+
+.activity:nth-child(5) {
+  background-color: var(--green-400);
+}
+
+.activity:nth-child(6) {
+  background-color: var(--purple-700);
+}
+
+.activity:nth-child(7) {
+  background-color: var(--yellow-300);
+}
+
+.stats {
+  background-color: var(--navy-900);
+  border-radius: 16px;
+  padding: 1em;
+}
+
+.daily, .monthly {
+  display: none;
+}
