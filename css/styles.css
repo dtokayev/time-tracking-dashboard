@@ -26,8 +26,10 @@ main {
 
 .grid-container {
   padding: 5em 1.5em;
+  margin: 0 auto;
   display: grid;
   gap: 1.5em;
+  max-width: 400px;
 }
 
 .card {
@@ -48,7 +50,7 @@ main {
 }
 
 .name-container > img {
-  width: 4em;
+  width: clamp(4em, 7vw, 4.9em);
   grid-row: 1 / 3;
   border: 3px solid white;
   border-radius: 50%;
@@ -64,7 +66,7 @@ main {
 h1 {
   margin: 0;
   font-weight: 300;
-  font-size: 1.5em;
+  font-size: clamp(1.5em, 4vw, 2.5em);
   align-self: start;
 }
 
@@ -141,7 +143,7 @@ h2 {
 }
 
 .current {
-  font-size: 2em;
+  font-size: clamp(2em, 5vw, 3.5em);
   font-weight: 300;
 }
 
@@ -161,19 +163,34 @@ button {
   border: none;
 }
 
-@media only screen and (min-width: 900px) {
+@media only screen and (min-width: 550px) {
   .grid-container {
     min-height: 100vh;
-    grid-template-columns: repeat(4, 1fr);
+    max-width: 1110px;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     align-content: center;
+    gap: 1.8em;
+  }
+
+  .grid-container:after {
+    content: '';
+    grid-area: 3 / 1 / 7 / 2;
   }
 
   .profile {
     grid-row: 1 / 3;
+    display: grid;
+    grid-template-rows: 1fr auto;
+  }
+
+  .name-container {
+    padding: 2.05em 1.95em;
+    align-content: start;
   }
 
   .name-container > img {
     grid-row: unset;
+    margin-bottom: 2.4em;
   }
 
   .subtitle {
@@ -182,6 +199,14 @@ button {
 
   ul {
     flex-direction: column;
+    gap: 1.2em;
+    padding: 1.4em 1.95em;
+    width: 100%;
+    margin-bottom: .5em;
+  }
+
+  li {
+    text-align: left;
   }
 
   h2 {
@@ -192,7 +217,35 @@ button {
     grid-column: 2;
   }
 
+  .illustration {
+    height: 2.7em;
+  }
+
+  .activity {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  
+  .stats {
+    padding: 1.7em 1.9em;
+  }
+
   .stats > span {
     grid-column: 1 / 2;
+  }
+
+  .stat-header {
+    margin-bottom: 1.5em;
+  }
+
+  .stat-numbers {
+    flex-direction: column;
+    align-items: unset;
+    margin-bottom: .2em;
+  }
+
+  .current {
+    margin-bottom: .15em;
   }
 }
