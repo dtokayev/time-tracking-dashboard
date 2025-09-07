@@ -1,6 +1,7 @@
 const container = document.querySelector('.grid-container');
 const timeSelectors = document.querySelectorAll('.time-selector');
 let statsData;
+let currentTimetable = 'Weekly';
 
 function displayStats(stats, time) {
   stats.forEach((stat) => {
@@ -66,22 +67,25 @@ fetch('./data/data.json').then((response) => {
   return response.json();
 }).then((data) => {
   statsData = data;
-  displayStats(data, 'Weekly');
+  displayStats(data, currentTimetable);
 });
 
 
 timeSelectors.forEach((link) => {
   link.addEventListener('click', (e) => {
-    const displayedStats = document.querySelectorAll('.activity');
+    if (e.target.textContent !== currentTimetable) {
+      currentTimetable = e.target.textContent;
+      const displayedStats = document.querySelectorAll('.activity');
 
-    displayedStats.forEach((stat) => {
-      container.removeChild(stat);
-    });
+      displayedStats.forEach((stat) => {
+        container.removeChild(stat);
+      });
 
-    displayStats(statsData, e.target.textContent);
+      displayStats(statsData, e.target.textContent);
 
-    const currentSelector = document.querySelector('.selected');
-    currentSelector.classList.remove('selected');
-    e.target.classList.add('selected');
+      const currentSelector = document.querySelector('.selected');
+      currentSelector.classList.remove('selected');
+      e.target.classList.add('selected');
+    }
   });
 });
