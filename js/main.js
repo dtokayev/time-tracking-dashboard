@@ -1,7 +1,15 @@
 const container = document.querySelector('.grid-container');
+const timeSelectors = document.querySelectorAll('.time-selector');
+let statsData;
 
-function displayStats(stats) {
+function displayStats(stats, time) {
   stats.forEach((stat) => {
+    const timeSelector = time.toLowerCase();
+    let timeString = time.slice(0, -2); // Trim 'ly' part
+    if (timeString === 'Dai') {
+      timeString = 'Day';
+    }
+
     const cardDiv = document.createElement('div');
     cardDiv.classList.add('card');
     cardDiv.classList.add('activity');
@@ -27,12 +35,12 @@ function displayStats(stats) {
     const currentSpan = document.createElement('span');
     currentSpan.classList.add('weekly');
     currentSpan.classList.add('current');
-    currentSpan.textContent = `${stat.timeframes.weekly.current}hrs`;
+    currentSpan.textContent = `${stat.timeframes[timeSelector].current}hrs`;
 
     const previousSpan = document.createElement('span');
     previousSpan.classList.add('weekly');
     previousSpan.classList.add('previous');
-    previousSpan.textContent = `Last Week - ${stat.timeframes.weekly.previous}`;
+    previousSpan.textContent = `Last ${timeString} - ${stat.timeframes[timeSelector].previous}hrs`;
 
     statNumbersDiv.appendChild(currentSpan);
     statNumbersDiv.appendChild(previousSpan);
@@ -57,5 +65,23 @@ fetch('./data/data.json').then((response) => {
 
   return response.json();
 }).then((data) => {
-  displayStats(data);
+  statsData = data;
+  displayStats(data, 'Weekly');
+});
+
+
+timeSelectors.forEach((link) => {
+  link.addEventListener('click', (e) => {
+    const displayedStats = document.querySelectorAll('.activity');
+
+    displayedStats.forEach((stat) => {
+      container.removeChild(stat);
+    });
+
+    displayStats(statsData, e.target.textContent);
+
+    const currentSelector = document.querySelector('.selected');
+    currentSelector.classList.remove('selected');
+    e.target.classList.add('selected');
+  });
 });
