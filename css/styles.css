@@ -91,6 +91,10 @@ a {
   color: unset;
 }
 
+a:hover {
+  color: var(--green-400);
+}
+
 .selected {
   color: white;
 }
